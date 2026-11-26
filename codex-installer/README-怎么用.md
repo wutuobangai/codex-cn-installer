@@ -1,8 +1,10 @@
 # Codex 中文一键安装器 · 怎么用
 
-> 1.0.0 · 2026-09-24 · **未发布**（没上传 CDN、没推 GitHub、网站没挂）。照「Claude Code 中文一键安装器」（2026-09-23 已上线）改出来的 Codex 版。
+> 最后核查：2026-11-26。下载地址正常，安装包里的脚本和这个仓库一致（Windows 脚本只有换行格式不同）。这次没有重新装一遍，安装、第一次登录、保留你原有设置这几步，以你实际跑的结果为准；遇到问题请提 Issue。
 
-**装完能干嘛**：桌面多出一个「打开 Codex」图标。双击它，就在「Codex工作区」文件夹里打开 OpenAI 官方的 AI 编程助手 Codex；第一次选「Sign in with ChatGPT」，浏览器登录 ChatGPT 账号就能用。
+> 当前发布包 v1.0.0。2026-11-26 核过：下载地址和包里的脚本正常；安装和登录这次没有重新实测。
+
+**装完能干嘛**：桌面多出一个「打开 Codex」图标。双击它，就在「Codex工作区」文件夹里打开 OpenAI 官方的 AI 编程助手 Codex；第一次选「Sign in with ChatGPT」，后续完成账号登录；可用性与账号额度仍需实际核对。
 
 ## 三步用法
 
@@ -16,7 +18,9 @@
 2. **右键**点「**双击安装.command**」→「打开」→ 再点「打开」。如果提示「无法验证开发者」：打开「系统设置 → 隐私与安全性」，拉到底点「**仍要打开**」
 3. 等它跑完（3～10 分钟），回桌面双击「**打开 Codex**」
 
-## 官方安装方式核实（2026-09-24 联网核实，不凭印象）
+## 历史安装方式核实（2026-09-24 快照，非当前版本清单）
+
+2026-11-26 核到的官方及镜像 npm latest 为 0.172.0、Node 要求 >=16。官方原生兜底脚本会写入 `~/.codex/packages/standalone/`（Windows 为 `%USERPROFILE%/.codex/packages/standalone/`），因此安装行为不等于完全不写 `.codex`；下表保留历史取证，当前说明以本段和根 README 为准。
 
 | 项 | 官方结论 | 出处 |
 |---|---|---|
@@ -30,7 +34,7 @@
 | 哪些账号能用 | 官方原文：「ChatGPT Work and Codex are included in your ChatGPT Free, Go, Plus, Pro, Business, Edu, or Enterprise plan」——**免费版也包含，只是额度少**；所以文案写「常用建议 Plus / Pro」，不写「必须 Plus」 | learn.chatgpt.com/docs/pricing |
 | CC Switch 支不支持 Codex | 支持。官方 README：「Manage Claude Code, Claude Desktop, Codex, Gemini CLI, … from a single interface」 | github.com/farion1231/cc-switch README |
 
-## 装了什么、装在哪（不要管理员密码，不改系统）
+## 预期安装位置（用户级安装，会修改 PATH 和启动入口）
 
 | 东西 | 什么时候装 | Windows 装到 | Mac 装到 |
 |---|---|---|---|
@@ -40,8 +44,8 @@
 | 桌面图标 | 桌面上还没有时 | `打开 Codex.lnk`（先存英文临时名再改中文名，文件真存在才报成功） | `打开 Codex.command` |
 | 工作文件夹 | — | `%USERPROFILE%\Codex工作区` | `~/Codex工作区` |
 
-已经装过的会自动跳过，重复双击不会重复装。安装日志：Windows `%LOCALAPPDATA%\Codex中文安装器.log`，Mac `~/Library/Logs/Codex中文安装器.log`。
-**不预填任何 key，不改 `~/.codex` 配置，不内置任何代理 / 翻墙。**
+检测到已有 CLI 时会跳过，不保证升级；重复运行、失败恢复和两实例并发待真机验。安装日志：Windows `%LOCALAPPDATA%\Codex中文安装器.log`，Mac `~/Library/Logs/Codex中文安装器.log`。
+**本安装器不预填 key，不主动写 `config.toml` 或 `auth.json`；原生兜底会写 `.codex` 下的安装包，首次登录可能另写认证资料。不内置代理。**
 
 ## 下载走哪里
 - Node.js：先国内镜像 `npmmirror.com/mirrors/node`，失败再官方 `nodejs.org/dist`

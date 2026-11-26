@@ -1,13 +1,18 @@
 # Codex 中文一键安装器（Happy AI）
 
-> ### ⬇️ 不会用 git？直接下载整合包（双击就装）
+> 最后核查：2026-11-26。下载地址正常，安装包里的脚本和这个仓库一致（Windows 脚本只有换行格式不同）。这次没有重新装一遍，安装、第一次登录、保留你原有设置这几步，以你实际跑的结果为准；遇到问题请提 Issue。
+
+> Codex 中文安装包免费下载，先看[安装说明](https://wutuobangai.top/codex-installer.html)；账号和会员问题，到[阿浩的网站](https://wutuobangai.top)找微信入口。
+
+> ### ⬇️ 不会用 git？下载整合包（安装与登录待真机验）
 > **[Windows 版](https://cdn.wutuobangai.com/tools/codex-installer/codex-installer-windows-happyai-v1.0.0.zip)** · **[Mac 版](https://cdn.wutuobangai.com/tools/codex-installer/codex-installer-mac-happyai-v1.0.0.zip)** · [图文说明页](https://wutuobangai.top/codex-installer.html?utm_source=github&utm_medium=readme&utm_campaign=codex-installer-20260924)
 >
 > 装好了要登录 ChatGPT 账号：**ChatGPT Plus / Pro、Claude Pro / Max、Grok、Gemini 会员正规充值** → [ChatGPT Plus 充值](https://wutuobangai.top/tool.html?id=gpt-plus-recharge&utm_source=github&utm_medium=readme&utm_campaign=codex-installer-20260924) · [Happy AI 官网](https://wutuobangai.top/?utm_source=github&utm_medium=readme&utm_campaign=codex-installer-20260924) · [AI 免费知识库](https://wutuobangai.top/knowledge.html?utm_source=github&utm_medium=readme&utm_campaign=codex-installer-20260924)
 >
-> <img src="https://cdn.wutuobangai.com/tools/common/happyai-wecom-qr.png" width="160" alt="扫码加阿浩企业微信"> 扫码加阿浩（企业微信），装不上、不会登录都可以问，送一次 AI 诊断。
 
-双击就装好 OpenAI 官方的 **Codex**（AI 编程助手），桌面出现「打开 Codex」图标，点开就能用。全程中文提示，不需要管理员权限，已经装过的自动跳过。不内置任何代理，不预填任何 key。
+本工具负责安装软件，默认走 ChatGPT 账号登录；使用本站中转 API 时，请到[国内站工作台](https://wutuobangai.com/workspace.html)的 API 页面使用「一键接入」。一键接入会备份并修改连接设置；本安装器不预填密钥。已有 CC Switch 时，避免两边反复覆盖同一套连接设置。
+
+用于安装 OpenAI 官方的 **Codex**（AI 编程助手），并创建「打开 Codex」桌面入口。脚本提供中文提示，设计为用户级安装；检测到已有 CLI 时会跳过，不保证升级。不内置代理、不预填 key；安装、登录和既有配置保留仍待真机验。
 
 - Windows：双击 `codex-installer/双击安装.bat`
 - Mac：双击 `codex-installer/双击安装.command`
