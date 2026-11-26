@@ -41,7 +41,10 @@ jobs:
           $desk = [Environment]::GetFolderPath('Desktop')
           $before = @(Get-ChildItem $desk -Force -ErrorAction SilentlyContinue).Count
           Set-Location "$env:GITHUB_WORKSPACE\$env:INSTALLER_DIR"
+          # 从 pwsh 里起 Windows PowerShell 5.1 会继承 PowerShell 7 的模块路径，解压会用错版本；先清掉，和用户直接双击时一致
+          $__pm = $env:PSModulePath; Remove-Item Env:\PSModulePath -ErrorAction SilentlyContinue
           cmd /c ".\双击安装.bat" -DryRun -PretendFresh -NoPause
+          $env:PSModulePath = $__pm
           if ($LASTEXITCODE -ne 0) { Write-Host "dry-run exit=$LASTEXITCODE"; exit 1 }
           $after = @(Get-ChildItem $desk -Force -ErrorAction SilentlyContinue).Count
           if ($after -ne $before) { Write-Host "dry-run 改动了桌面！ before=$before after=$after"; exit 1 }
@@ -50,7 +53,10 @@ jobs:
       - name: 3) 真装（-PretendFresh：忽略 runner 自带的 Node，走完整流程）
         run: |
           Set-Location "$env:GITHUB_WORKSPACE\$env:INSTALLER_DIR"
+          # 从 pwsh 里起 Windows PowerShell 5.1 会继承 PowerShell 7 的模块路径，解压会用错版本；先清掉，和用户直接双击时一致
+          $__pm = $env:PSModulePath; Remove-Item Env:\PSModulePath -ErrorAction SilentlyContinue
           cmd /c ".\双击安装.bat" -PretendFresh -NoPause
+          $env:PSModulePath = $__pm
           if ($LASTEXITCODE -ne 0) { Write-Host "install exit=$LASTEXITCODE"; exit 1 }
 
       - name: 4) 检查：.lnk 只含英文字符、指向的 open-codex.ps1 存在、脚本里的 codex 路径和工作区对、codex --version 能跑
@@ -99,7 +105,10 @@ jobs:
       - name: 5) 再双击一次（不带 -PretendFresh）：全部应显示「跳过」，不重复装
         run: |
           Set-Location "$env:GITHUB_WORKSPACE\$env:INSTALLER_DIR"
+          # 从 pwsh 里起 Windows PowerShell 5.1 会继承 PowerShell 7 的模块路径，解压会用错版本；先清掉，和用户直接双击时一致
+          $__pm = $env:PSModulePath; Remove-Item Env:\PSModulePath -ErrorAction SilentlyContinue
           $out = cmd /c ".\双击安装.bat" -NoPause 2>&1 | Out-String
+          $env:PSModulePath = $__pm
           Write-Host $out
           if ($LASTEXITCODE -ne 0) { exit 1 }
           $skips = ([regex]::Matches($out, '跳过')).Count
