@@ -1,6 +1,6 @@
 # Codex 中文一键安装器 · 怎么用
 
-> 最后核查：2026-11-26。下载地址正常，安装包里的脚本和这个仓库一致（Windows 脚本只有换行格式不同）。这次没有重新装一遍，安装、第一次登录、保留你原有设置这几步，以你实际跑的结果为准；遇到问题请提 Issue。
+> 最后核查：2026-11-26。在 GitHub 提供的干净云电脑上真装了一遍，Windows 和 macOS（苹果芯片）都通过：装得上、桌面图标正常、命令能启动、再装一次会跳过。没有测登录，也没有在国内网络下测；遇到问题请提 Issue。[测试记录](https://github.com/wutuobangai/codex-cn-installer/actions/workflows/installer-test.yml)
 
 > 当前发布包 v1.0.0。2026-11-26 核过：下载地址和包里的脚本正常；安装和登录这次没有重新实测。
 
@@ -67,7 +67,7 @@ Codex 默认用 ChatGPT 账号登录，不需要它；桌面多一个图标对�
 ## 测试开关（普通用户用不到）
 - Mac：`./双击安装.command --dry-run [--pretend-fresh] [--no-pause]`
 - Windows：`双击安装.bat -DryRun [-PretendFresh] [-NoPause]`
-- 云端真机测试：`repo/.github/workflows/installer-test.yml`（手动触发，未推送）
+- 云端真机测试：`.github/workflows/installer-test.yml`（手动触发；2026-11-26 Windows、macOS 均通过）
 
 ## 重新打包
 `python3 build_pack.py [云端桌面截图.png]` → 生成 `codex-installer-{windows,mac}-happyai-v1.0.0.zip`（七件套：01 先看我 / 02 必看海报 / 03 长图 / 04 官网快捷方式 / 05 ChatGPT Plus 充值快捷方式 / 06 关于 / 安装器）。
